@@ -1,0 +1,283 @@
+{
+  "editors": [
+    {
+      "id": "atv_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-6",
+          "names": {
+            "0": "Off",
+            "1": "On",
+            "2": "Not Paired",
+            "3": "Waiting For Code 1 of 2",
+            "4": "Not Reachable",
+            "5": "Waiting For Code 2 of 2",
+            "6": "Number Sent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_play",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-5",
+          "names": {
+            "0": "Nothing",
+            "1": "Playing",
+            "2": "Paused",
+            "3": "Loading",
+            "4": "Seeking",
+            "5": "Stopped"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_type",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-4",
+          "names": {
+            "0": "Nothing",
+            "1": "Unknown",
+            "2": "Video",
+            "3": "Music",
+            "4": "TV"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_app",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_title",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_artist",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_album",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_version",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atv_minutes",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 100000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "atv_code",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 9999,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Apple TV",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin"
+          },
+          {
+            "id": "TESTALERT",
+            "name": "Send Test Alert"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "appletv",
+      "name": "Apple TV",
+      "icon": "Output",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "atv_state"
+        },
+        {
+          "id": "GV1",
+          "name": "Playing",
+          "editor": "atv_play"
+        },
+        {
+          "id": "GV2",
+          "name": "App",
+          "editor": "atv_app"
+        },
+        {
+          "id": "GV3",
+          "name": "Title",
+          "editor": "atv_title"
+        },
+        {
+          "id": "GV4",
+          "name": "Channel or Artist",
+          "editor": "atv_artist"
+        },
+        {
+          "id": "GV5",
+          "name": "Type",
+          "editor": "atv_type"
+        },
+        {
+          "id": "GV6",
+          "name": "Minutes In",
+          "editor": "atv_minutes"
+        },
+        {
+          "id": "GV7",
+          "name": "Length",
+          "editor": "atv_minutes"
+        },
+        {
+          "id": "GV10",
+          "name": "Album",
+          "editor": "atv_album"
+        },
+        {
+          "id": "GV11",
+          "name": "tvOS Version",
+          "editor": "atv_version"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DON",
+            "name": "Turn On"
+          },
+          {
+            "id": "DOF",
+            "name": "Turn Off"
+          },
+          {
+            "id": "PLAY",
+            "name": "Play or Pause"
+          },
+          {
+            "id": "VOLUP",
+            "name": "Volume Up"
+          },
+          {
+            "id": "VOLDN",
+            "name": "Volume Down"
+          },
+          {
+            "id": "PAIR",
+            "name": "Pair (2 codes)"
+          },
+          {
+            "id": "CODE",
+            "name": "Send Code",
+            "parameters": [
+              {
+                "id": "",
+                "editor": "atv_code",
+                "name": "Code from TV"
+              }
+            ]
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
