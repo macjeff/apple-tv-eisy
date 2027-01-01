@@ -6,7 +6,7 @@ Let your house follow the TV: start a movie and the lights dim, pause it and the
 
 - Artist, album and time details show only in Apple apps; other apps may show less.
 - Pairing takes two codes per Apple TV.
-- The first install takes about a minute, because one part is built on your eisy.
+- The first install takes a few minutes, because one part is built on your eisy. Wait for it to finish; the plugin starts by itself.
 - Direct alerts to UD Mobile and by voice on Alexa (needs the Alexa Devices plugin): new tvOS version, Apple TV not reachable, not paired.
 
 7-day free trial.
@@ -24,7 +24,7 @@ Each Apple TV shows **two different codes**, one after the other. **You are not 
 
 ## First time
 
-1. Install the plugin. The first install takes about a minute, because one part is built on your eisy. Then open it. After about 30 seconds the Configuration page lists each Apple TV found as **Show (name)**, set to **no**.
+1. Install the plugin. The first install takes a few minutes, because one part is built on your eisy. Wait for it to finish; the plugin starts by itself. Then open it. After about 30 seconds the Configuration page lists each Apple TV found as **Show (name)**, set to **no**.
 2. Set **yes** for the ones you want and save.
 3. On the Apple TV node press **Pair (2 codes)**.
 4. Type **Code 1 of 2** from the TV and press **Send Code**.
@@ -134,3 +134,11 @@ Everything stays on your network. The pairing keys are kept in the plugin's priv
 Built on [pyatv](https://github.com/postlund/pyatv) by Pierre Ståhl and contributors (MIT license). Two small fixes for tvOS 27, proposed to that project, are applied by the plugin.
 
 Apple TV is a trademark of Apple Inc. This plugin is not made or approved by Apple.
+
+## Version notes
+
+**1.0.2** The first install builds a library on your eisy and takes a few minutes. If the plugin starts before that is done, it now shows a notice, waits, and starts by itself, instead of failing with a missing-module error. If the library cannot be installed, the notice says so and what to do.
+
+**1.0.1** The Echo for Alexa alerts can be chosen by its name (for example Kitchen) or its number; names need Alexa Devices 2.2 or newer. The Alexa instructions are rewritten step by step.
+
+**1.0.0** First release.

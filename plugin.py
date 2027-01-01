@@ -21,7 +21,7 @@ class Controller(udi_interface.Node):
         # Synchronization for __start()'s wait-for-configDone gate (see __configDoneHandler).
         self.configDone = threading.Condition()
         self.configDoneAlready = False
-        self.poly.setCustomParamsDoc('## IMPORTANT: Apple apps only for some values\n\n**Type, Artist, Minutes In, Length and Album show ONLY with Apple apps, such as Apple TV and Music.** Other apps usually leave them **Unknown**, **None** or **0**.\n\n## IMPORTANT: pairing takes TWO codes\n\nEach Apple TV shows **two different codes**, one after the other. **You are not done after the first one.** Send both.\n\n## Set up\n\n1. Wait about 30 seconds after the plugin starts. A setting named **Show** plus the name of each Apple TV appears here, set to **no**.\n2. Change it to **yes** for each Apple TV you want, and save. A node appears for each one.\n3. Stand where you can see that TV. On its node press **Pair (2 codes)**.\n4. **Code 1 of 2** appears on the TV. Type it in the **Send Code** box and press **Send Code** once. The node says **Number Sent**.\n5. **Wait.** The node says **Waiting For Code 2 of 2** and a **new** code appears on the TV.\n6. Type **Code 2 of 2** and press **Send Code** once. Now you are done: the node shows On or Off.\n\nEach Apple TV is paired once.\n\n## Settings\n\n| Setting | What it does |\n|---|---|\n| Show (Apple TV name) | yes shows a node for that Apple TV. no hides it. The pairing is kept, so you can show it again later without new codes |\n| pairing_name | The name the Apple TV shows for this system while pairing |\n\nHiding an Apple TV removes its node, so programs that use it stop working until it is shown again and the programs are saved again.\n\n## If no code appears\n\nOn the Apple TV, open Settings, then AirPlay and Apple Home (or AirPlay and HomeKit). Set **Allow Access** to **Anyone on the Same Network**, then press **Pair (2 codes)** again.\n\n## If an Apple TV is not listed\n\nIt must be on the same network as this system. Press **Discover** on the plugin page.\n\n## Volume\n\n**Volume Up** and **Volume Down** ask the Apple TV to change the volume. They may do nothing when the Apple remote controls a receiver, soundbar or TV by infrared, for example with Dolby audio sent to a receiver.' + "\n\n## Phone alerts (UD Mobile)\n\nSupports direct UD Mobile alerts, with no program to write: an Apple TV that got a new tvOS version, an Apple TV not reachable for 10 minutes, and an Apple TV that is not paired. Off until you turn them on.\n\n1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.\n2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.\n3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.\n4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: tvos updated, not reachable, not paired.\n5. Reload the eisy page, open the Apple TV controller node and press **Send Test Alert**.\n\n## Alexa alerts\n\nSupports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker group says the same alerts. Off until you turn them on.\n\n1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/\n2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.\n3. Choose the Echo or speaker group: `alexa_device` is its number; leave it empty or 0 for All Devices. To find the number of another one: on the Alexa Devices Announcements node use Set Target to pick it, then open http://YOUR-EISY-ADDRESS/rest/nodes/NODE-ADDRESS in a web browser (NODE-ADDRESS is the address shown for that node in the Nodes list, such as n057_say) and sign in with your eisy login. On the line that names your Echo or group, the number after value= is what to type. Do not count places in the list, because numbers can be skipped. Speaker groups work too, so one group can reach many Echos.\n4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.\n5. Press **Send Test Alert**. The Echo says it within a few seconds.\n\n`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.\n\n## Daily report\n\nFor one message a day with each Apple TV's status and tvOS version, add `report_time` with a time such as `7:00 AM` or `07:00`, and Save. It goes to UD Mobile if `phone_alerts` is yes and is spoken if `alexa_alerts` is yes. Optional: `report_group` sends it to another UD Mobile group than `alert_group`. Without `report_time` there is no report. Press **Send Test Alert** to send it now." + '\n\n## Plugin notices\n\nThe messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.')
+        self.poly.setCustomParamsDoc('## IMPORTANT: Apple apps only for some values\n\n**Type, Artist, Minutes In, Length and Album show ONLY with Apple apps, such as Apple TV and Music.** Other apps usually leave them **Unknown**, **None** or **0**.\n\n## IMPORTANT: pairing takes TWO codes\n\nEach Apple TV shows **two different codes**, one after the other. **You are not done after the first one.** Send both.\n\n## Set up\n\n1. Wait about 30 seconds after the plugin starts. A setting named **Show** plus the name of each Apple TV appears here, set to **no**.\n2. Change it to **yes** for each Apple TV you want, and save. A node appears for each one.\n3. Stand where you can see that TV. On its node press **Pair (2 codes)**.\n4. **Code 1 of 2** appears on the TV. Type it in the **Send Code** box and press **Send Code** once. The node says **Number Sent**.\n5. **Wait.** The node says **Waiting For Code 2 of 2** and a **new** code appears on the TV.\n6. Type **Code 2 of 2** and press **Send Code** once. Now you are done: the node shows On or Off.\n\nEach Apple TV is paired once.\n\n## Settings\n\n| Setting | What it does |\n|---|---|\n| Show (Apple TV name) | yes shows a node for that Apple TV. no hides it. The pairing is kept, so you can show it again later without new codes |\n| pairing_name | The name the Apple TV shows for this system while pairing |\n\nHiding an Apple TV removes its node, so programs that use it stop working until it is shown again and the programs are saved again.\n\n## If no code appears\n\nOn the Apple TV, open Settings, then AirPlay and Apple Home (or AirPlay and HomeKit). Set **Allow Access** to **Anyone on the Same Network**, then press **Pair (2 codes)** again.\n\n## If an Apple TV is not listed\n\nIt must be on the same network as this system. Press **Discover** on the plugin page.\n\n## Volume\n\n**Volume Up** and **Volume Down** ask the Apple TV to change the volume. They may do nothing when the Apple remote controls a receiver, soundbar or TV by infrared, for example with Dolby audio sent to a receiver.' + "\n\n## Phone alerts (UD Mobile)\n\nSupports direct UD Mobile alerts, with no program to write: an Apple TV that got a new tvOS version, an Apple TV not reachable for 10 minutes, and an Apple TV that is not paired. Off until you turn them on.\n\n1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.\n2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.\n3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.\n4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: tvos updated, not reachable, not paired.\n5. Reload the eisy page, open the Apple TV controller node and press **Send Test Alert**.\n\n## Alexa alerts\n\nSupports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker group says the same alerts. Off until you turn them on.\n\n1. Install **Alexa Devices**, version 2.2 or newer (2.1 works with Echo numbers only), from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/\n2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.\n3. Choose the Echo (optional). **alexa_device**: which Echo speaks. Empty = every Echo. Type the Echo's name (Kitchen) or its number (5). The number is shown in the Alexa Devices Set Target list, like Kitchen (5). Names need Alexa Devices 2.2 or newer. Then press Send Test Alert to hear which Echo speaks.\n4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.\n5. Press **Send Test Alert**. The Echo says it within a few seconds.\n\n`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.\n\n## Daily report\n\nFor one message a day with each Apple TV's status and tvOS version, add `report_time` with a time such as `7:00 AM` or `07:00`, and Save. It goes to UD Mobile if `phone_alerts` is yes and is spoken if `alexa_alerts` is yes. Optional: `report_group` sends it to another UD Mobile group than `alert_group`. Without `report_time` there is no report. Press **Send Test Alert** to send it now." + '\n\n## Plugin notices\n\nThe messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.')
         self.poly.subscribe(self.poly.START, self.__start, address)
         self.poly.subscribe(self.poly.STOP, self.__stop)
         self.poly.subscribe(self.poly.POLL, self.__poll)
@@ -105,7 +105,60 @@ class Controller(udi_interface.Node):
 
     # --- developer-authored overrides (edit freely; regeneration preserves them) ---
 
+    def _library_ready(self):
+        """pyatv is built when the plugin is installed and takes a few minutes. If it is missing,
+        wait for that install, then try it once ourselves, and say plainly what is happening."""
+        import importlib
+        import site
+        import subprocess
+        import sys
+        import time
+
+        def present():
+            importlib.invalidate_caches()
+            try:
+                user_site = site.getusersitepackages()
+                if os.path.isdir(user_site) and user_site not in sys.path:
+                    sys.path.append(user_site)
+            except Exception:
+                pass
+            return importlib.util.find_spec("pyatv") is not None
+
+        if present():
+            return True
+        key = "atv_install"
+        self.poly.Notices[key] = ("The Apple TV library is still being installed on this system. This takes "
+                                  "<b>a few minutes</b>. Please wait: the plugin starts by itself when it is ready.")
+        LOGGER.warning("%s: pyatv is not installed yet, waiting for the install to finish", self.name)
+        for _ in range(24):          # up to 4 minutes for the store install to finish
+            time.sleep(10)
+            if present():
+                self.poly.Notices.delete(key)
+                return True
+        here = os.path.dirname(os.path.abspath(__file__))
+        LOGGER.warning("%s: installing the library myself (pip install -r requirements.txt)", self.name)
+        try:
+            cmd = [sys.executable, "-m", "pip", "install", "--prefer-binary",
+                   "-r", os.path.join(here, "requirements.txt")]
+            if sys.prefix == sys.base_prefix:      # not inside a virtual environment
+                cmd.insert(4, "--user")
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=1500)
+            tail = (result.stdout + result.stderr).strip().splitlines()[-12:]
+            LOGGER.warning("%s: pip finished with code %s:\n%s", self.name, result.returncode, "\n".join(tail))
+        except Exception as ex:
+            LOGGER.error("%s: pip could not run: %s", self.name, ex)
+        if present():
+            self.poly.Notices.delete(key)
+            return True
+        self.poly.Notices[key] = ("<b>Install incomplete.</b> The Apple TV library (pyatv) could not be installed "
+                                  "on this system. Delete the plugin and install it again from the store, wait about "
+                                  "5 minutes, then restart it. If it still fails, send the plugin log to the author.")
+        LOGGER.error("%s: install incomplete: pyatv is missing. The log lines above show why.", self.name)
+        return False
+
     def start(self):
+        if not self._library_ready():
+            return
         import atv_core
 
         def newest_only(mgr, key, text):
