@@ -122,6 +122,9 @@ class Controller(udi_interface.Node):
                     sys.path.append(user_site)
             except Exception:
                 pass
+            stubs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stubs")
+            if stubs not in sys.path:
+                sys.path.append(stubs)         # last: the real miniaudio wins when it is installed
             return importlib.util.find_spec("pyatv") is not None
 
         if present():
@@ -138,13 +141,17 @@ class Controller(udi_interface.Node):
         here = os.path.dirname(os.path.abspath(__file__))
         LOGGER.warning("%s: installing the library myself (pip install -r requirements.txt)", self.name)
         try:
-            cmd = [sys.executable, "-m", "pip", "install", "--prefer-binary",
-                   "-r", os.path.join(here, "requirements.txt")]
+            base = [sys.executable, "-m", "pip", "install", "--prefer-binary"]
             if sys.prefix == sys.base_prefix:      # not inside a virtual environment
-                cmd.insert(4, "--user")
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=1500)
-            tail = (result.stdout + result.stderr).strip().splitlines()[-12:]
-            LOGGER.warning("%s: pip finished with code %s:\n%s", self.name, result.returncode, "\n".join(tail))
+                base.append("--user")
+            steps = (base + ["-r", os.path.join(here, "requirements.txt")],
+                     base + ["--no-deps", "pyatv==0.18.0"])
+            for cmd in steps:
+                result = subprocess.run(cmd, capture_output=True, text=True, timeout=1500)
+                tail = (result.stdout + result.stderr).strip().splitlines()[-12:]
+                LOGGER.warning("%s: pip finished with code %s:\n%s", self.name, result.returncode, "\n".join(tail))
+                if result.returncode != 0:
+                    break
         except Exception as ex:
             LOGGER.error("%s: pip could not run: %s", self.name, ex)
         if present():

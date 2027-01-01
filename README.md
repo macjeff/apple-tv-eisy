@@ -137,6 +137,8 @@ Apple TV is a trademark of Apple Inc. This plugin is not made or approved by App
 
 ## Version notes
 
+**1.0.3** Installs on eisys that lack the C development files (the install used to fail with "Install incomplete"). Nothing is compiled any more: the one compiled part of pyatv (miniaudio, used only to play audio files, which this plugin never does) is replaced by a small stand-in.
+
 **1.0.2** The first install builds a library on your eisy and takes a few minutes. If the plugin starts before that is done, it now shows a notice, waits, and starts by itself, instead of failing with a missing-module error. If the library cannot be installed, the notice says so and what to do.
 
 **1.0.1** The Echo for Alexa alerts can be chosen by its name (for example Kitchen) or its number; names need Alexa Devices 2.2 or newer. The Alexa instructions are rewritten step by step.
